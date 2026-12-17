@@ -1555,12 +1555,12 @@
       background-image: radial-gradient(#c8c0b4 1px, transparent 1px);
       background-size: 14px 14px;
       border-radius: 10px;
-      padding: 24px 16px;
+      padding: 36px 16px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      min-height: 220px;
+      min-height: 310px;
       margin-bottom: 14px;
       overflow: auto;
     }
@@ -1693,32 +1693,117 @@
 
     /* ============================================================
        EXACT 40mm x 28mm LABEL TEMPLATE (Shared by Preview & Print)
+       Portrait (28x40mm) prints rotated 90 deg on 40x28mm media
        ============================================================ */
     .zebra-label {
       width: 40mm;
       height: 28mm;
       background: #ffffff;
       color: #000000;
-      padding: 1.5mm 1.8mm;
+      padding: 1.2mm 1.5mm;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       overflow: hidden;
       position: relative;
-      font-family: Arial, "Segoe UI", "Noto Sans Thai", sans-serif;
+      font-family: "Plus Jakarta Sans", "Noto Sans Thai", Arial, "Segoe UI", sans-serif;
+    }
+
+    .zebra-label.layout-portrait {
+      width: 28mm;
+      height: 40mm;
+      padding: 0;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .zebra-label.layout-portrait .portrait-inner {
+      width: 100%;
+      height: 100%;
+      padding: 2.5mm 2.2mm 2mm;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+    }
+
+    .zebra-label.layout-portrait .label-top {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      width: 100%;
+      flex: 1;
+      min-height: 0;
+      gap: 1.4mm;
+    }
+
+    .zebra-label.layout-portrait .qr-wrap {
+      width: 23.6mm;
+      height: 23.6mm;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .zebra-label.layout-portrait .qr-wrap svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      shape-rendering: crispEdges;
+    }
+
+    .zebra-label.layout-portrait .text-col {
+      width: 100%;
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1mm;
+    }
+
+    .zebra-label.layout-portrait .asset-name {
+      font-weight: 600;
+      line-height: 1.15;
+      color: #000;
+      width: 100%;
+      word-break: break-word;
+      overflow-wrap: break-word;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .zebra-label.layout-portrait .label-bottom {
+      width: 100%;
+      text-align: center;
+      font-family: "Plus Jakarta Sans", "Noto Sans Thai", Arial, "Segoe UI", sans-serif;
+      font-size: 8.5pt;
+      font-weight: 600;
+      letter-spacing: 0.15px;
+      line-height: 1.15;
+      color: #000;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .zebra-label.layout-horizontal .label-top {
       display: flex;
       align-items: center;
-      gap: 1.8mm;
+      gap: 1.4mm;
       flex: 1;
       min-height: 0;
     }
 
     .zebra-label.layout-horizontal .qr-wrap {
-      width: 19.5mm;
-      height: 19.5mm;
+      width: 21mm;
+      height: 21mm;
       flex-shrink: 0;
       display: flex;
       align-items: center;
@@ -1726,8 +1811,8 @@
     }
 
     .zebra-label.layout-horizontal.no-code .qr-wrap {
-      width: 23mm;
-      height: 23mm;
+      width: 23.6mm;
+      height: 23.6mm;
     }
 
     .zebra-label.layout-horizontal .qr-wrap svg {
@@ -1743,11 +1828,13 @@
       display: flex;
       flex-direction: column;
       justify-content: center;
+      align-items: center;
+      text-align: center;
       overflow: hidden;
     }
 
     .zebra-label.layout-horizontal .asset-name {
-      font-weight: 800;
+      font-weight: 700;
       line-height: 1.15;
       color: #000;
       word-break: break-word;
@@ -1760,73 +1847,12 @@
 
     .zebra-label.layout-horizontal .label-bottom {
       text-align: center;
-      font-family: Consolas, "Courier New", monospace;
+      font-family: "Plus Jakarta Sans", "Noto Sans Thai", Arial, "Segoe UI", sans-serif;
       font-size: 8.5pt;
-      font-weight: 800;
-      letter-spacing: 0.4px;
-      line-height: 1;
-      padding-top: 0.8mm;
-      border-top: 0.25mm solid #000;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .zebra-label.layout-vertical {
-      align-items: center;
-      text-align: center;
-      padding: 1.2mm 1.5mm;
-    }
-
-    .zebra-label.layout-vertical .label-top {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      width: 100%;
-      flex: 1;
-      gap: 0.8mm;
-    }
-
-    .zebra-label.layout-vertical .text-col { order: 1; width: 100%; }
-
-    .zebra-label.layout-vertical .asset-name {
-      font-weight: 800;
+      font-weight: 700;
+      letter-spacing: 0.25px;
       line-height: 1.1;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .zebra-label.layout-vertical .qr-wrap {
-      order: 2;
-      width: 16.5mm;
-      height: 16.5mm;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .zebra-label.layout-vertical.no-code .qr-wrap {
-      width: 19.5mm;
-      height: 19.5mm;
-    }
-
-    .zebra-label.layout-vertical .qr-wrap svg {
-      width: 100%;
-      height: 100%;
-      display: block;
-      shape-rendering: crispEdges;
-    }
-
-    .zebra-label.layout-vertical .label-bottom {
-      width: 100%;
-      text-align: center;
-      font-family: Consolas, "Courier New", monospace;
-      font-size: 8pt;
-      font-weight: 800;
-      letter-spacing: 0.4px;
-      line-height: 1.1;
+      padding-top: 0.6mm;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -2874,6 +2900,21 @@
         break-inside: avoid;
       }
 
+      #print-area .zebra-label.layout-portrait {
+        padding: 0 !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+      }
+
+      #print-area .zebra-label.layout-portrait .portrait-inner {
+        width: 28mm !important;
+        height: 40mm !important;
+        flex-shrink: 0 !important;
+        transform: rotate(-90deg);
+        transform-origin: center center;
+      }
+
       #print-area .zebra-label:last-child {
         page-break-after: auto;
         break-after: auto;
@@ -3308,8 +3349,8 @@
           <div class="field">
             <label for="layoutSelect">Label Layout (40×28mm)</label>
             <select id="layoutSelect">
-              <option value="horizontal">Horizontal (QR Left + Name Right) — Recommended</option>
-              <option value="vertical">Vertical (Name Top + QR Center)</option>
+              <option value="portrait" selected>Portrait — Large QR (28×40mm) — Recommended</option>
+              <option value="horizontal">Horizontal — Large QR Left (40×28mm)</option>
             </select>
           </div>
         </div>
@@ -5038,17 +5079,17 @@ async function exportOfficialExcel() {
 
     function computeFontSize(name, layout) {
       const len = (name || "").trim().length;
-      if (layout === "vertical") {
+      if (layout !== "horizontal") {
         if (len <= 10) return "9.5pt";
-        if (len <= 18) return "8.2pt";
-        if (len <= 24) return "7.2pt";
+        if (len <= 16) return "7.8pt";
+        if (len <= 22) return "7.1pt";
         return "6.5pt";
       } else {
-        if (len <= 6) return "13pt";
-        if (len <= 12) return "10pt";
+        if (len <= 6) return "12pt";
+        if (len <= 12) return "9.5pt";
         if (len <= 18) return "8.5pt";
-        if (len <= 24) return "7.8pt";
-        return "7pt";
+        if (len <= 24) return "7.5pt";
+        return "6.8pt";
       }
     }
 
@@ -5063,13 +5104,30 @@ async function exportOfficialExcel() {
     function buildLabelHtml({ name, code, layout, showCode }) {
       const safeName = escapeHtml(name || "Asset");
       const safeCode = escapeHtml(code || "");
-      const svg = QRGen.toSvg(code || name || "GC2026000001", 2);
+      const svg = QRGen.toSvg(code || name || "GC2026000001", 0);
+      const isPortrait = layout !== "horizontal";
       const fontSize = computeFontSize(name, layout);
       const classes = [
         "zebra-label",
-        layout === "vertical" ? "layout-vertical" : "layout-horizontal",
+        isPortrait ? "layout-portrait" : "layout-horizontal",
         showCode ? "" : "no-code"
       ].join(" ");
+
+      if (isPortrait) {
+        return `
+          <div class="${classes}">
+            <div class="portrait-inner">
+              <div class="label-top">
+                <div class="qr-wrap">${svg}</div>
+                <div class="text-col">
+                  <div class="asset-name" style="font-size:${fontSize};">${safeName}</div>
+                  <div class="label-bottom">${safeCode}</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
 
       return `
         <div class="${classes}">
@@ -5188,36 +5246,237 @@ async function exportOfficialExcel() {
     });
 
     /* =========================================================================
-       NATIVE ZEBRA ZPL II GENERATOR (40mm x 28mm @ 203 dpi = 320 x 224 dots)
+       NATIVE ZEBRA ZPL II GRAPHIC RENDERER (40mm x 28mm @ 203 dpi = 320 x 224 dots)
+       Renders exact 203-dpi 1-bit monochrome bitmap (^GFA) with crisp integer-scaled
+       QR modules and clean centered typography (Portrait 28x40mm rotated 90° CCW).
        ========================================================================= */
-    function sanitizeZplText(str) {
-      return String(str || "").replace(/[\^~]/g, " ");
+    const ZPL_W = 320; // 40mm @ 203 dpi (8 dots/mm)
+    const ZPL_H = 224; // 28mm @ 203 dpi (8 dots/mm)
+    const LABEL_FONT_FAMILY = '"Plus Jakarta Sans", "Noto Sans Thai", Arial, sans-serif';
+
+    function wrapCanvasLines(ctx, text, maxWidth, maxLines) {
+      const clean = String(text || "").trim();
+      if (!clean) return [""];
+      const words = clean.split(/\s+/);
+      const lines = [];
+      let current = "";
+
+      for (const word of words) {
+        const candidate = current ? `${current} ${word}` : word;
+        if (ctx.measureText(candidate).width <= maxWidth) {
+          current = candidate;
+        } else {
+          if (current) {
+            lines.push(current);
+            current = word;
+          } else {
+            let chunk = "";
+            for (const ch of word) {
+              if (ctx.measureText(chunk + ch).width <= maxWidth || !chunk) {
+                chunk += ch;
+              } else {
+                lines.push(chunk);
+                chunk = ch;
+              }
+            }
+            current = chunk;
+          }
+          if (lines.length >= maxLines) break;
+        }
+      }
+      if (current && lines.length < maxLines) {
+        lines.push(current);
+      }
+
+      const lastIdx = lines.length - 1;
+      if (lastIdx >= 0 && ctx.measureText(lines[lastIdx]).width > maxWidth) {
+        let s = lines[lastIdx];
+        while (s.length > 1 && ctx.measureText(s + "…").width > maxWidth) {
+          s = s.slice(0, -1);
+        }
+        lines[lastIdx] = s + "…";
+      }
+      return lines;
+    }
+
+    function fitTextLines(ctx, text, maxWidth, maxLines, maxFontPx, minFontPx, weight) {
+      const clean = String(text || "").trim();
+      for (let size = maxFontPx; size >= minFontPx; size--) {
+        ctx.font = `${weight} ${size}px ${LABEL_FONT_FAMILY}`;
+        if (ctx.measureText(clean).width <= maxWidth) {
+          return { fontSize: size, lines: [clean] };
+        }
+      }
+      if (maxLines > 1) {
+        for (let size = Math.min(maxFontPx - 2, minFontPx + 2); size >= Math.max(14, minFontPx - 4); size--) {
+          ctx.font = `${weight} ${size}px ${LABEL_FONT_FAMILY}`;
+          const lines = wrapCanvasLines(ctx, clean, maxWidth, maxLines);
+          if (lines.length <= maxLines && !lines[lines.length - 1].endsWith("…")) {
+            return { fontSize: size, lines };
+          }
+        }
+      }
+      const fallbackSize = Math.max(14, minFontPx - 4);
+      ctx.font = `${weight} ${fallbackSize}px ${LABEL_FONT_FAMILY}`;
+      return { fontSize: fallbackSize, lines: wrapCanvasLines(ctx, clean, maxWidth, maxLines) };
+    }
+
+    function drawQrOnCanvas(ctx, mat, x, y, scale) {
+      const n = mat.length;
+      ctx.fillStyle = "#000000";
+      for (let r = 0; r < n; r++) {
+        for (let c = 0; c < n; c++) {
+          if (mat[r][c]) {
+            ctx.fillRect(x + c * scale, y + r * scale, scale, scale);
+          }
+        }
+      }
+    }
+
+    function renderItemToLabelCanvas(item) {
+      const name = String(item.name || "Asset").trim();
+      const code = String(item.code || "").trim();
+      const mat = QRGen.generateMatrix(code || name || "GC2026000001");
+      const n = mat.length;
+      const isPortrait = item.layout !== "horizontal";
+
+      const src = document.createElement("canvas");
+      src.width = isPortrait ? ZPL_H : ZPL_W;   // Portrait: 224 x 320 | Horizontal: 320 x 224
+      src.height = isPortrait ? ZPL_W : ZPL_H;
+      const ctx = src.getContext("2d");
+
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, src.width, src.height);
+      ctx.fillStyle = "#000000";
+      ctx.textBaseline = "middle";
+
+      if (isPortrait) {
+        // Portrait 28 x 40 mm (224 x 320 dots): Big QR top (~23.6mm) + centered Name & Code below
+        const maxQrDots = 196;
+        const scale = Math.max(2, Math.floor(maxQrDots / n));
+        const qrSize = n * scale;
+        const qrX = Math.floor((src.width - qrSize) / 2);
+        const qrY = item.showCode && code ? 20 : 28;
+
+        drawQrOnCanvas(ctx, mat, qrX, qrY, scale);
+
+        const textTop = qrY + qrSize + 10;
+        const textBottom = src.height - 14;
+        const maxTextW = src.width - 20; // 204 dots (25.5mm)
+        const centerX = src.width / 2;
+        ctx.textAlign = "center";
+
+        if (item.showCode && code) {
+          const nameFit = fitTextLines(ctx, name, maxTextW, 2, 27, 21, 600);
+          const codeFit = fitTextLines(ctx, code, maxTextW, 1, 24, 16, 600);
+          const nameLineH = Math.round(nameFit.fontSize * 1.15);
+          const nameBlockH = nameFit.lines.length * nameLineH;
+          const codeH = Math.round(codeFit.fontSize * 1.1);
+          const gap = nameFit.lines.length > 1 ? 6 : 10;
+          const totalH = nameBlockH + gap + codeH;
+          const startY = textTop + Math.max(0, (textBottom - textTop - totalH) / 2);
+
+          ctx.font = `600 ${nameFit.fontSize}px ${LABEL_FONT_FAMILY}`;
+          nameFit.lines.forEach((line, i) => {
+            ctx.fillText(line, centerX, startY + i * nameLineH + nameLineH / 2);
+          });
+
+          ctx.font = `600 ${codeFit.fontSize}px ${LABEL_FONT_FAMILY}`;
+          ctx.fillText(codeFit.lines[0], centerX, startY + nameBlockH + gap + codeH / 2);
+        } else {
+          const nameFit = fitTextLines(ctx, name, maxTextW, 2, 32, 20, 700);
+          const lineH = Math.round(nameFit.fontSize * 1.18);
+          const totalH = nameFit.lines.length * lineH;
+          const startY = textTop + Math.max(0, (textBottom - textTop - totalH) / 2);
+
+          ctx.font = `700 ${nameFit.fontSize}px ${LABEL_FONT_FAMILY}`;
+          nameFit.lines.forEach((line, i) => {
+            ctx.fillText(line, centerX, startY + i * lineH + lineH / 2);
+          });
+        }
+      } else {
+        // Horizontal 40 x 28 mm (320 x 224 dots): Large QR left (~21mm) + Name right + Code bottom
+        const maxQrDots = item.showCode && code ? 172 : 196;
+        const scale = Math.max(2, Math.floor(maxQrDots / n));
+        const qrSize = n * scale;
+        const qrX = 12;
+        const qrY = item.showCode && code
+          ? Math.max(8, Math.floor((180 - qrSize) / 2))
+          : Math.floor((src.height - qrSize) / 2);
+
+        drawQrOnCanvas(ctx, mat, qrX, qrY, scale);
+
+        const textLeft = qrX + qrSize + 10;
+        const textW = src.width - textLeft - 10;
+        const textCenterX = textLeft + textW / 2;
+        const nameAreaBottom = item.showCode && code ? 180 : src.height - 10;
+        ctx.textAlign = "center";
+
+        const nameFit = fitTextLines(ctx, name, textW, 3, 34, 18, 700);
+        const lineH = Math.round(nameFit.fontSize * 1.18);
+        const totalH = nameFit.lines.length * lineH;
+        const startY = 8 + Math.max(0, (nameAreaBottom - 8 - totalH) / 2);
+
+        ctx.font = `700 ${nameFit.fontSize}px ${LABEL_FONT_FAMILY}`;
+        nameFit.lines.forEach((line, i) => {
+          ctx.fillText(line, textCenterX, startY + i * lineH + lineH / 2);
+        });
+
+        if (item.showCode && code) {
+          const codeFit = fitTextLines(ctx, code, src.width - 24, 1, 24, 16, 700);
+          ctx.font = `700 ${codeFit.fontSize}px ${LABEL_FONT_FAMILY}`;
+          ctx.fillText(codeFit.lines[0], src.width / 2, 200);
+        }
+      }
+
+      return { canvas: src, rotate90CCW: isPortrait };
+    }
+
+    function canvasToZplGfa(canvas, rotate90CCW) {
+      const srcW = canvas.width;
+      const srcH = canvas.height;
+      const srcData = canvas.getContext("2d").getImageData(0, 0, srcW, srcH).data;
+      const outW = rotate90CCW ? srcH : srcW; // Always 320
+      const outH = rotate90CCW ? srcW : srcH; // Always 224
+      const bytesPerRow = Math.ceil(outW / 8);
+      const totalBytes = bytesPerRow * outH;
+      const hexChunks = new Array(totalBytes);
+      let idx = 0;
+
+      for (let oy = 0; oy < outH; oy++) {
+        for (let bx = 0; bx < bytesPerRow; bx++) {
+          let byteVal = 0;
+          for (let bit = 0; bit < 8; bit++) {
+            const ox = bx * 8 + bit;
+            if (ox < outW) {
+              // Lossless pixel-exact 90° CCW rotation: (sx, sy) = (srcW - 1 - oy, ox)
+              const sx = rotate90CCW ? (srcW - 1 - oy) : ox;
+              const sy = rotate90CCW ? ox : oy;
+              const p = (sy * srcW + sx) * 4;
+              const lum = 0.299 * srcData[p] + 0.587 * srcData[p + 1] + 0.114 * srcData[p + 2];
+              if (lum < 175) {
+                byteVal |= (1 << (7 - bit));
+              }
+            }
+          }
+          hexChunks[idx++] = byteVal.toString(16).toUpperCase().padStart(2, "0");
+        }
+      }
+      return `^GFA,${totalBytes},${totalBytes},${bytesPerRow},${hexChunks.join("")}`;
     }
 
     function buildZplForItems(items) {
       return items.map(item => {
-        const name = sanitizeZplText(item.name);
-        const code = sanitizeZplText(item.code);
-        const lines = ["^XA", "^CI28", "^PW320", "^LL224", "^LH0,0"];
-
-        if (item.layout === "vertical") {
-          lines.push(`^FO8,10^A0N,26,24^FB304,1,0,C,0^FD${name}^FS`);
-          lines.push(`^FO96,38^BQN,2,4^FDMA,${code}^FS`);
-          if (item.showCode) {
-            lines.push(`^FO8,190^A0N,22,22^FB304,1,0,C,0^FD${code}^FS`);
-          }
-        } else {
-          const qrMag = code.length > 20 ? 3 : 4;
-          lines.push(`^FO14,12^BQN,2,${qrMag}^FDMA,${code}^FS`);
-          const fontSize = name.length <= 8 ? 34 : (name.length <= 16 ? 26 : 22);
-          lines.push(`^FO158,34^A0N,${fontSize},${Math.round(fontSize * 0.9)}^FB152,3,4,L,0^FD${name}^FS`);
-          if (item.showCode) {
-            lines.push(`^FO12,180^GB296,2,2^FS`);
-            lines.push(`^FO12,188^A0N,24,22^FB296,1,0,C,0^FD${code}^FS`);
-          }
-        }
-        lines.push("^XZ");
-        return lines.join("\r\n");
+        const { canvas, rotate90CCW } = renderItemToLabelCanvas(item);
+        const gfa = canvasToZplGfa(canvas, rotate90CCW);
+        return [
+          "^XA",
+          `^PW${ZPL_W}`,
+          `^LL${ZPL_H}`,
+          "^LH0,0",
+          `^FO0,0${gfa}^FS`,
+          "^XZ"
+        ].join("\r\n");
       }).join("\r\n\r\n");
     }
 
