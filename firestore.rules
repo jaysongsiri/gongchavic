@@ -1,0 +1,168 @@
+rules_version = '2';
+
+// ===============================================================
+// Assumed Data Model
+// ===============================================================
+//
+// This security rules file supports an unauthenticated, ephemeral
+// Send Anywhere-style P2P WebRTC file transfer signaling service
+// scoped by randomly generated 6-digit numeric transfer codes.
+//
+// Collection: transfers
+// Document ID: {code} — 6-digit numeric string matching ^[0-9]{6}$
+// Fields:
+//   - offer: map (required, immutable)
+//       - type: string (required, must equal 'offer')
+//       - sdp: string (required, 1..16384 chars)
+//   - answer: map (optional on update only, forbidden on create)
+//       - type: string (required, must equal 'answer')
+//       - sdp: string (required, 1..16384 chars)
+//   - files: list (required, immutable, 1..50 items) — file metadata list
+//   - status: string (required) — 'waiting' on create;
+//       'waiting' | 'connected' | 'done' on update (cannot leave 'done')
+//   - createdAt: int (required, immutable, > 0) — epoch ms timestamp
+//   - expiresAt: int (required, immutable, > createdAt) — epoch ms timestamp
+//
+// Subcollection: transfers/{code}/offerCandidates
+// Subcollection: transfers/{code}/answerCandidates
+// Document ID: {cid} — auto-generated candidate document ID
+// Fields:
+//   - candidate: string (required, 0..2048 chars) — ICE candidate string
+//   - sdpMid: string | null (optional, <= 128 chars if string)
+//   - sdpMLineIndex: int | null (optional, 0..65535 if int)
+//
+// Access Pattern:
+//   - Unauthenticated browser clients act as sender/receiver using the
+//     6-digit transfer code as a short-lived shared capability token.
+//   - Listing `transfers` is strictly denied to prevent code enumeration.
+//   - All other collections and documents are denied by default.
+//
+// ===============================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+
+    // Validate 6-digit numeric transfer room code
+    function isValidCode(code) {
+      return code is string && code.matches('^[0-9]{6}$');
+    }
+
+    // Validate that the document contains all required fields
+    function hasRequiredFields(fields) {
+      return request.resource.data.keys().hasAll(fields);
+    }
+
+    // Validate that the document contains only the allowed fields
+    function hasOnlyAllowedFields(fields) {
+      return request.resource.data.keys().hasOnly(fields);
+    }
+
+    // Validate that immutable fields have not changed on update
+    function areImmutableFieldsUnchanged(fields) {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(fields);
+    }
+
+    // Validate a WebRTC SessionDescription map ('offer' or 'answer')
+    function isValidSdp(sdpObj, expectedType) {
+      return sdpObj is map &&
+             sdpObj.keys().hasOnly(['type', 'sdp']) &&
+             sdpObj.keys().hasAll(['type', 'sdp']) &&
+             sdpObj.type == expectedType &&
+             sdpObj.sdp is string &&
+             sdpObj.sdp.size() > 0 &&
+             sdpObj.sdp.size() <= 16384;
+    }
+
+    // Validate status transitions on update (once 'done', cannot revert)
+    function isValidStatusTransition() {
+      return resource.data.status != 'done' ||
+             request.resource.data.status == 'done';
+    }
+
+    // ===============================================================
+    // Domain Validators (Used in BOTH create and update)
+    // ===============================================================
+
+    // Core schema validator for transfers/{code} documents
+    function isValidTransfer(data) {
+      return hasRequiredFields(['offer', 'files', 'status', 'expiresAt', 'createdAt']) &&
+             isValidSdp(data.offer, 'offer') &&
+             data.files is list &&
+             data.files.size() >= 1 &&
+             data.files.size() <= 50 &&
+             data.status in ['waiting', 'connected', 'done'] &&
+             data.createdAt is int &&
+             data.createdAt > 0 &&
+             data.expiresAt is int &&
+             data.expiresAt > data.createdAt &&
+             (!('answer' in data) || isValidSdp(data.answer, 'answer'));
+    }
+
+    // Schema validator for ICE candidate documents
+    function isValidCandidate(data) {
+      return hasOnlyAllowedFields(['candidate', 'sdpMid', 'sdpMLineIndex']) &&
+             hasRequiredFields(['candidate']) &&
+             data.candidate is string &&
+             data.candidate.size() <= 2048 &&
+             (!('sdpMid' in data) ||
+              data.sdpMid == null ||
+              (data.sdpMid is string && data.sdpMid.size() <= 128)) &&
+             (!('sdpMLineIndex' in data) ||
+              data.sdpMLineIndex == null ||
+              (data.sdpMLineIndex is int &&
+               data.sdpMLineIndex >= 0 &&
+               data.sdpMLineIndex <= 65535));
+    }
+
+    // ===============================================================
+    // Collection Rules
+    // ===============================================================
+
+    match /transfers/{code} {
+      // Allow direct lookup by 6-digit code only; never allow listing/enumerating codes
+      allow get: if isValidCode(code);
+      allow list: if false;
+
+      // Sender creates a new signaling room with an offer and waiting status
+      allow create: if isValidCode(code) &&
+                       hasOnlyAllowedFields(['offer', 'files', 'status', 'expiresAt', 'createdAt']) &&
+                       isValidTransfer(request.resource.data) &&
+                       request.resource.data.status == 'waiting';
+
+      // Receiver/sender updates status and/or attaches SDP answer while keeping room metadata immutable
+      allow update: if isValidCode(code) &&
+                       hasOnlyAllowedFields(['offer', 'answer', 'files', 'status', 'expiresAt', 'createdAt']) &&
+                       isValidTransfer(request.resource.data) &&
+                       areImmutableFieldsUnchanged(['offer', 'files', 'createdAt', 'expiresAt']) &&
+                       isValidStatusTransition();
+
+      // Sender or receiver can delete the signaling room after transfer completes
+      allow delete: if isValidCode(code);
+
+      // WebRTC ICE candidates from sender
+      match /offerCandidates/{cid} {
+        allow read: if isValidCode(code);
+        allow create: if isValidCode(code) && isValidCandidate(request.resource.data);
+        allow update: if false;
+        allow delete: if isValidCode(code);
+      }
+
+      // WebRTC ICE candidates from receiver
+      match /answerCandidates/{cid} {
+        allow read: if isValidCode(code);
+        allow create: if isValidCode(code) && isValidCandidate(request.resource.data);
+        allow update: if false;
+        allow delete: if isValidCode(code);
+      }
+    }
+
+    // Default deny for all other paths
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
